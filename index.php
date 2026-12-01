@@ -26,6 +26,10 @@ $productosPublicadosStmt = $pdo->query("
 ");
 $productosPublicados = $productosPublicadosStmt->fetchAll();
 
+// Categorías disponibles para el filtro del catálogo.
+$categoriasFiltroStmt = $pdo->query("SELECT nombre FROM categorias ORDER BY nombre ASC");
+$categoriasFiltro = $categoriasFiltroStmt->fetchAll(PDO::FETCH_COLUMN);
+
 $productosDemostracion = [
     ['nombre' => 'Smartphone Premium', 'categoria' => 'Tecnología', 'precio' => 899000, 'imagen' => 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85', 'etiqueta' => 'Nuevo', 'descripcion' => 'Celular de diseño moderno, pantalla de alta definición, cámara de gran calidad y batería de larga duración.'],
     ['nombre' => 'Audífonos Bluetooth', 'categoria' => 'Electrónica', 'precio' => 189000, 'precio_anterior' => 229000, 'imagen' => 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85', 'etiqueta' => 'Oferta', 'descripcion' => 'Audífonos inalámbricos cómodos, con sonido envolvente y estuche de protección.'],
@@ -279,7 +283,7 @@ $productosNuevosDemo = [
                     <button type="button" class="btn btn-sm btn-outline-secondary" id="limpiarFiltros"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar filtros</button>
                 </div>
                 <div class="row g-3 align-items-end">
-                    <div class="col-lg-4 col-md-6"><label for="filtroCategoria" class="form-label">Categoría</label><select id="filtroCategoria" class="form-select"><option value="">Todas las categorías</option><option>Tecnología</option><option>Electrónica</option><option>Accesorios</option><option>Computadores</option><option>Fotografía</option><option>Hogar y muebles</option><option>Moda</option><option>Otros</option></select></div>
+                    <div class="col-lg-4 col-md-6"><label for="filtroCategoria" class="form-label">Categoría</label><select id="filtroCategoria" class="form-select"><option value="">Todas las categorías</option><?php foreach ($categoriasFiltro as $categoriaFiltro): ?><option value="<?= e(strtolower($categoriaFiltro)) ?>"><?= e($categoriaFiltro) ?></option><?php endforeach; ?></select></div>
                     <div class="col-lg-2 col-md-3 col-6"><label for="precioMinimo" class="form-label">Precio mínimo</label><input id="precioMinimo" class="form-control" type="number" min="0" placeholder="$ 0"></div>
                     <div class="col-lg-2 col-md-3 col-6"><label for="precioMaximo" class="form-label">Precio máximo</label><input id="precioMaximo" class="form-control" type="number" min="0" placeholder="Sin límite"></div>
                     <div class="col-lg-4 col-md-6"><label for="ordenProductos" class="form-label">Ordenar por</label><select id="ordenProductos" class="form-select"><option value="relevancia">Orden original</option><option value="menor-precio">Menor precio</option><option value="mayor-precio">Mayor precio</option><option value="nombre">Nombre A-Z</option></select></div>
