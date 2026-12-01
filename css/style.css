@@ -750,7 +750,7 @@ body { color: #292720; background: #fff; }
 .omt-confirm-actions { display:flex; justify-content:center; gap:10px; }
 .omt-confirm-actions .btn { min-width: 120px; border-radius: 9px; font-weight: 700; }
 @media (max-width: 575px) {
-    .logo-navbar { width: 150px; height: 60px; }
+    .logo-navbar { width: 165px; height: 62px; }
     .omt-toast-zone { top: 82px; right: 16px; }
 }
 
