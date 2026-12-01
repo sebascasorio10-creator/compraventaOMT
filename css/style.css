@@ -609,6 +609,9 @@ body { color: #292720; background: #fff; }
 .product-image { overflow: hidden; background: linear-gradient(145deg,#fbfaf6,#f1eee5); }
 .product-image img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
 .product-card:hover .product-image img { transform: scale(1.055); }
+.product-card[role="link"] { cursor: pointer; }
+.product-card[role="link"]:focus-visible { outline: 3px solid #ffc107; outline-offset: 3px; }
+.product-card[role="link"]:hover { transform: translateY(-5px); }
 .tag {
     top: 13px; left: 13px; padding: 7px 12px; border-radius: 7px 7px 7px 2px;
     font-size: 11px; letter-spacing: .35px; text-transform: uppercase;
