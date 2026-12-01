@@ -307,7 +307,7 @@ $productosNuevosDemo = [
                     $busqueda = $productoDemo['nombre'] . ' ' . $productoDemo['categoria'];
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($enlaceDetalle) ?>" aria-label="Ver <?= e($productoDemo['nombre']) ?>" data-nombre="<?= e(strtolower($busqueda)) ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($enlaceDetalle) ?>" aria-label="Ver <?= e($productoDemo['nombre']) ?>" data-nombre="<?= e(strtolower($busqueda)) ?>" data-categoria="<?= e(strtolower($productoDemo['categoria'])) ?>" data-precio="<?= (int)$productoDemo['precio'] ?>">
                         <div class="product-image">
                             <?php if ($productoDemo['etiqueta'] !== ''): ?>
                                 <span class="tag <?= $productoDemo['etiqueta'] === 'Oferta' ? 'sale' : ($productoDemo['etiqueta'] === 'Popular' ? 'best' : 'new') ?>"><?= e($productoDemo['etiqueta']) ?></span>
@@ -360,7 +360,7 @@ $productosNuevosDemo = [
                     $urlNuevo = 'producto.php?' . http_build_query($paramsNuevo, '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-4 col-md-6">
-                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>" data-categoria="<?= e(strtolower($productoNuevo['categoria'])) ?>" data-precio="<?= (int)$productoNuevo['precio'] ?>">
                         <div class="product-image">
                             <span class="tag new">Recién publicado</span>
                             <img src="<?= e($productoNuevo['imagen']) ?>" alt="<?= e($productoNuevo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
@@ -463,7 +463,7 @@ $productosNuevosDemo = [
                     $urlDetalle = 'producto.php?' . http_build_query(['id_producto' => (int)$productoPublicado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card h-100" role="link" tabindex="0" data-product-url="<?= e($urlDetalle) ?>" aria-label="Ver <?= e($productoPublicado['nombre']) ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlDetalle) ?>" aria-label="Ver <?= e($productoPublicado['nombre']) ?>" data-nombre="<?= e(strtolower($productoPublicado['nombre'] . ' ' . $productoPublicado['categoria'])) ?>" data-categoria="<?= e(strtolower($productoPublicado['categoria'])) ?>" data-precio="<?= (float)$productoPublicado['precio'] ?>">
                         <div class="product-image">
                             <span class="tag new">Publicado</span>
                             <img src="<?= e($imagenPublicada) ?>" alt="<?= e($productoPublicado['nombre']) ?>" loading="lazy">
