@@ -212,3 +212,21 @@ body > header.navbar nav a:focus-visible {
         font-size: 14px;
     }
 }
+
+
+/* Nombre de marca junto al logo: mismo tratamiento que el navbar principal. */
+body > header.navbar .omt-brand-name {
+    color: #fff;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+}
+body > header.navbar .omt-brand-name span {
+    color: #ffc107;
+}
+@media (max-width: 600px) {
+    body > header.navbar .omt-brand-name {
+        font-size: .9rem;
+    }
+}
