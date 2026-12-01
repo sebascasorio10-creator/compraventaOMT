@@ -209,3 +209,19 @@ function actualizarContadorIndex() {
 
 // Ejecutar al cargar la página
 document.addEventListener('DOMContentLoaded', actualizarContadorIndex);
+
+// ===============================
+// NAVEGACIÓN DIRECTA DESDE TARJETAS DE PRODUCTO
+// ===============================
+document.querySelectorAll(".product-card[data-product-url]").forEach(card => {
+  card.addEventListener("click", event => {
+    if (event.target.closest("a, button, input, select, textarea, label")) return;
+    window.location.href = card.dataset.productUrl;
+  });
+
+  card.addEventListener("keydown", event => {
+    if (event.target !== card || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    window.location.href = card.dataset.productUrl;
+  });
+});
