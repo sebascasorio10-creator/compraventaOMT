@@ -1088,3 +1088,28 @@
     .hero-floating-tag.tag-top { top: 0; right: 0; }
     .hero-floating-tag.tag-bottom { bottom: 0; left: 0; }
 }
+
+/* Las frases del indicador superior cambian de longitud entre diapositivas.
+   Permitir que se ajusten en varias líneas sin desbordar ni perder legibilidad. */
+.hero-section .hero-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+.hero-section .hero-eyebrow > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+    .hero-section .hero-eyebrow {
+        max-width: min(100%, 470px);
+    }
+}
