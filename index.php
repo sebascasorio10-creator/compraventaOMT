@@ -400,7 +400,7 @@ $productosNuevosDemo = [
                     $enlaceOferta = 'producto.php?' . http_build_query($parametrosOferta, '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-4 col-md-6">
-                    <article class="offer-card h-100">
+                    <article class="offer-card producto h-100" data-busqueda="<?= e(strtolower($productoOferta['nombre'] . ' ' . $productoOferta['categoria'] . ' ' . $productoOferta['descripcion'] . ' oferta descuento')) ?>" data-nombre="<?= e(strtolower($productoOferta['nombre'])) ?>" data-categoria="<?= e(strtolower($productoOferta['categoria'])) ?>" data-precio="<?= $precioActual ?>">
                         <div class="offer-image">
                             <span class="tag sale">-<?= $porcentajeDescuento ?>%</span>
                             <img src="<?= e($productoOferta['imagen']) ?>" alt="<?= e($productoOferta['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
