@@ -121,39 +121,68 @@ favorites.forEach(button => {
 });
 
 // ===============================
-// BUSCADOR EN TIEMPO REAL
-// ===============================
-
+/* BUSCADOR Y FILTROS DEL CATÁLOGO */
 const buscador = document.getElementById("buscador");
-const productos = document.querySelectorAll(".producto");
+const tarjetasProducto = Array.from(document.querySelectorAll(".producto"));
 const sinResultados = document.getElementById("sinResultados");
+const filtroCategoria = document.getElementById("filtroCategoria");
+const precioMinimo = document.getElementById("precioMinimo");
+const precioMaximo = document.getElementById("precioMaximo");
+const ordenProductos = document.getElementById("ordenProductos");
+const contadorFiltros = document.getElementById("contadorFiltros");
 
-if (buscador) {
-  buscador.addEventListener("input", function () {
-    const texto = this.value.toLowerCase().trim();
-    let encontrados = 0;
+function aplicarFiltrosProductos() {
+  const texto = (buscador?.value || "").toLocaleLowerCase("es").trim();
+  const categoria = (filtroCategoria?.value || "").toLocaleLowerCase("es");
+  const minimo = precioMinimo?.value !== "" ? Number(precioMinimo.value) : null;
+  const maximo = precioMaximo?.value !== "" ? Number(precioMaximo.value) : null;
+  let visibles = 0;
 
-    productos.forEach(producto => {
-      const nombre = producto.dataset.nombre ? producto.dataset.nombre.toLowerCase() : "";
-      const contenedorPadre = producto.parentElement;
-
-      if (nombre.includes(texto)) {
-        if (contenedorPadre) contenedorPadre.style.display = "";
-        encontrados++;
-      } else {
-        if (contenedorPadre) contenedorPadre.style.display = "none";
-      }
-    });
-
-    if (sinResultados) {
-      if (encontrados === 0 && texto !== "") {
-        sinResultados.style.display = "block";
-      } else {
-        sinResultados.style.display = "none";
-      }
-    }
+  tarjetasProducto.forEach(tarjeta => {
+    const nombre = (tarjeta.dataset.nombre || "").toLocaleLowerCase("es");
+    const categoriaProducto = (tarjeta.dataset.categoria || "").toLocaleLowerCase("es");
+    const precio = Number(tarjeta.dataset.precio || 0);
+    const coincide = nombre.includes(texto)
+      && (!categoria || categoriaProducto === categoria)
+      && (minimo === null || precio >= minimo)
+      && (maximo === null || precio <= maximo);
+    if (tarjeta.parentElement) tarjeta.parentElement.hidden = !coincide;
+    if (coincide) visibles++;
   });
+
+  const orden = ordenProductos?.value || "relevancia";
+  if (orden !== "relevancia") {
+    const filas = new Set(tarjetasProducto.map(t => t.parentElement?.parentElement).filter(Boolean));
+    filas.forEach(fila => {
+      const columnas = Array.from(fila.children).filter(col => col.querySelector(".producto"));
+      columnas.sort((a, b) => {
+        const pa = a.querySelector(".producto"), pb = b.querySelector(".producto");
+        if (orden === "menor-precio") return Number(pa.dataset.precio) - Number(pb.dataset.precio);
+        if (orden === "mayor-precio") return Number(pb.dataset.precio) - Number(pa.dataset.precio);
+        return (pa.dataset.nombre || "").localeCompare(pb.dataset.nombre || "", "es");
+      });
+      columnas.forEach(col => fila.appendChild(col));
+    });
+  }
+
+  if (sinResultados) sinResultados.style.display = visibles === 0 ? "block" : "none";
+  if (contadorFiltros) contadorFiltros.textContent = visibles + (visibles === 1 ? " producto encontrado" : " productos encontrados");
 }
+
+[buscador, filtroCategoria, precioMinimo, precioMaximo, ordenProductos].forEach(control => {
+  control?.addEventListener(control.tagName === "INPUT" ? "input" : "change", aplicarFiltrosProductos);
+});
+
+document.getElementById("limpiarFiltros")?.addEventListener("click", () => {
+  if (buscador) buscador.value = "";
+  if (filtroCategoria) filtroCategoria.value = "";
+  if (precioMinimo) precioMinimo.value = "";
+  if (precioMaximo) precioMaximo.value = "";
+  if (ordenProductos) ordenProductos.value = "relevancia";
+  aplicarFiltrosProductos();
+});
+
+if (tarjetasProducto.length) aplicarFiltrosProductos();
 
 // Se elimina la animación de entrada que competía con el efecto hover de las tarjetas.
 
