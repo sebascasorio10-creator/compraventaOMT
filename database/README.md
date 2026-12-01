@@ -8,6 +8,7 @@
 
 ## Estructura
 - `database/compra_venta.sql`: crea la base de datos y sus relaciones.
+- `database/migracion_resenas.sql`: crea la tabla de reseñas de productos.
 - `database/migracion_verificacion_correo.sql`: agrega la verificación obligatoria de correo a las cuentas.
 - `config/database.php`: conexión PDO local. Si necesitas credenciales propias, crea `config/database.local.php` (está ignorado por Git).
 - `includes/bootstrap.php`: sesión, protección CSRF y escape de salida.
@@ -16,14 +17,17 @@
 - `admin/usuarios.php`: panel protegido para consultar, buscar y filtrar usuarios.
 - `scripts/crear_admin.php`: crea la primera cuenta administradora desde terminal.
 
-## Instalación paso a paso en Windows (XAMPP + Visual Studio Code)
+## Instalación paso a paso en un computador nuevo (XAMPP + phpMyAdmin)
 1. Instala XAMPP y Visual Studio Code.
 2. En XAMPP Control Panel inicia **Apache** y **MySQL**.
-3. Abre MySQL Workbench y conéctate al servidor local (normalmente host `127.0.0.1`, puerto `3306`, usuario `root`).
-4. En Workbench abre `database/compra_venta.sql` y ejecuta el script completo con el botón del rayo.
-5. Actualiza **Schemas**. Debe aparecer `compraventa_omt` con las tablas.
-6. Copia el repositorio dentro de `C:\xampp\htdocs\compraventaOMT`.
-7. Abre esa carpeta desde Visual Studio Code.
+3. Clona o descarga el repositorio dentro de `C:\xampp\htdocs\compraventaOMT`.
+4. Abre `http://localhost/phpmyadmin` y entra a la pestaña **Importar**.
+5. Selecciona y ejecuta `database/compra_venta.sql`. Esto crea la base de datos y sus tablas principales.
+6. Selecciona la base de datos `compraventa_omt`, abre la pestaña **SQL** y ejecuta, en este orden, los archivos:
+   - `database/migracion_resenas.sql`
+   - `database/migracion_verificacion_correo.sql`
+   Ejecuta cada migración **una sola vez** en esa base de datos.
+7. Abre la carpeta del proyecto desde Visual Studio Code.
 8. Si tu usuario MySQL tiene contraseña, crea `config/database.local.php` con este contenido:
 
 ```php
@@ -45,6 +49,10 @@ C:\xampp\php\php.exe scripts/crear_admin.php
 Escribe el correo, nombre y una contraseña de al menos 10 caracteres cuando el programa lo solicite. Después entra en `http://localhost/compraventaOMT/login.php`. Al iniciar sesión con el administrador, se abrirá el panel de usuarios.
 
 > No abras los archivos PHP con doble clic ni con Live Server: PHP necesita Apache/XAMPP. Usa la dirección `http://localhost/...`.
+
+### Si necesitas trasladar los datos de usuarios y productos del computador anterior
+
+El archivo `database/compra_venta.sql` contiene la estructura inicial y los datos básicos de categorías/roles, no los registros reales de los usuarios ni las publicaciones. Para conservar los datos del computador anterior, exporta la base `compraventa_omt` desde phpMyAdmin en ese equipo e impórtala en el nuevo computador. Mantén ese respaldo SQL privado: puede contener nombres, correos, teléfonos y datos de usuarios; no lo subas a GitHub.
 
 ## Modelo de datos
 - `roles` 1:N `usuarios`: comprador, vendedor y administrador.
