@@ -188,7 +188,9 @@ $productosMasVendidosStmt->execute([$idVendedor]);
 $productosMasVendidos = $productosMasVendidosStmt->fetchAll();
 ?>
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel vendedor | CompraVenta</title>
+<html lang="es"><head>
+<link rel="icon" type="image/png" href="../img/logo-profesor.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel vendedor | CompraVenta</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <style>
 body{background:#f5f6f8;color:#292929}.navbar-brand{font-weight:800;letter-spacing:.3px}.navbar-brand span{color:#ffc107}.seller-layout{min-height:calc(100vh - 62px)}.seller-layout>.row{align-items:stretch}.seller-sidebar{background:#fff;border-right:1px solid #e8e8e8;position:sticky;top:62px;align-self:flex-start;height:calc(100vh - 62px);overflow-y:auto}.seller-sidebar .nav-link{color:#444;border-radius:8px;padding:11px 13px}.seller-sidebar .nav-link.active,.seller-sidebar .nav-link:hover{background:#fff3cd;color:#765400}.seller-main{padding:30px}.stat-card,.content-card{background:#fff;border:1px solid #ececec;border-radius:12px;padding:20px;height:100%}.stat-number{font-size:28px;font-weight:750}.muted{color:#777}.product-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#f1f1f1}.table td{vertical-align:middle}.btn-warning{font-weight:600}.form-label{font-weight:600}@media(max-width:767px){.seller-main{padding:18px}.seller-sidebar{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid #eee}.seller-sidebar .nav{flex-direction:row;flex-wrap:wrap}.seller-sidebar .nav-link{padding:8px}}
