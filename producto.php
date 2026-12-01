@@ -142,7 +142,7 @@ if (!$noEncontrado && $producto) {
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="index.php">
             <img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" class="logo-navbar">
