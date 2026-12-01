@@ -26,10 +26,6 @@ $productosPublicadosStmt = $pdo->query("
 ");
 $productosPublicados = $productosPublicadosStmt->fetchAll();
 
-// Categorías disponibles para el filtro del catálogo.
-$categoriasFiltroStmt = $pdo->query("SELECT nombre FROM categorias ORDER BY nombre ASC");
-$categoriasFiltro = $categoriasFiltroStmt->fetchAll(PDO::FETCH_COLUMN);
-
 $productosDemostracion = [
     ['nombre' => 'Smartphone Premium', 'categoria' => 'Tecnología', 'precio' => 899000, 'imagen' => 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85', 'etiqueta' => 'Nuevo', 'descripcion' => 'Celular de diseño moderno, pantalla de alta definición, cámara de gran calidad y batería de larga duración.'],
     ['nombre' => 'Audífonos Bluetooth', 'categoria' => 'Electrónica', 'precio' => 189000, 'precio_anterior' => 229000, 'imagen' => 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85', 'etiqueta' => 'Oferta', 'descripcion' => 'Audífonos inalámbricos cómodos, con sonido envolvente y estuche de protección.'],
@@ -277,20 +273,6 @@ $productosNuevosDemo = [
             </div>
 
 
-            <div class="omt-filters" aria-label="Filtros de búsqueda de productos">
-                <div class="omt-filters-heading">
-                    <div><span class="eyebrow">Encuentra lo que buscas</span><h3>Filtrar productos</h3></div>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="limpiarFiltros"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar filtros</button>
-                </div>
-                <div class="row g-3 align-items-end">
-                    <div class="col-lg-4 col-md-6"><label for="filtroCategoria" class="form-label">Categoría</label><select id="filtroCategoria" class="form-select"><option value="">Todas las categorías</option><?php foreach ($categoriasFiltro as $categoriaFiltro): ?><option value="<?= e(strtolower($categoriaFiltro)) ?>"><?= e($categoriaFiltro) ?></option><?php endforeach; ?></select></div>
-                    <div class="col-lg-2 col-md-3 col-6"><label for="precioMinimo" class="form-label">Precio mínimo</label><input id="precioMinimo" class="form-control" type="number" min="0" placeholder="$ 0"></div>
-                    <div class="col-lg-2 col-md-3 col-6"><label for="precioMaximo" class="form-label">Precio máximo</label><input id="precioMaximo" class="form-control" type="number" min="0" placeholder="Sin límite"></div>
-                    <div class="col-lg-4 col-md-6"><label for="ordenProductos" class="form-label">Ordenar por</label><select id="ordenProductos" class="form-select"><option value="relevancia">Orden original</option><option value="menor-precio">Menor precio</option><option value="mayor-precio">Mayor precio</option><option value="nombre">Nombre A-Z</option></select></div>
-                </div>
-                <p id="contadorFiltros" class="small text-muted mb-0 mt-3" aria-live="polite"></p>
-            </div>
-
             <!-- ALERTA SI NO HAY RESULTADOS DE BÚSQUEDA -->
             <div id="sinResultados" class="text-center my-4" style="display:none;">
                 <h4>No se encontraron productos</h4>
@@ -311,7 +293,7 @@ $productosNuevosDemo = [
                     $busqueda = $productoDemo['nombre'] . ' ' . $productoDemo['categoria'];
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($enlaceDetalle) ?>" aria-label="Ver <?= e($productoDemo['nombre']) ?>" data-nombre="<?= e(strtolower($busqueda)) ?>" data-categoria="<?= e(strtolower($productoDemo['categoria'])) ?>" data-precio="<?= (int)$productoDemo['precio'] ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($enlaceDetalle) ?>" aria-label="Ver <?= e($productoDemo['nombre']) ?>" data-nombre="<?= e(strtolower($productoDemo['nombre'])) ?>" data-busqueda="<?= e(strtolower($productoDemo['nombre'] . ' ' . $productoDemo['categoria'] . ' ' . $productoDemo['descripcion'] . ' ' . ($productoDemo['etiqueta'] ?? ''))) ?>" data-categoria="<?= e(strtolower($productoDemo['categoria'])) ?>" data-precio="<?= (int)$productoDemo['precio'] ?>">
                         <div class="product-image">
                             <?php if ($productoDemo['etiqueta'] !== ''): ?>
                                 <span class="tag <?= $productoDemo['etiqueta'] === 'Oferta' ? 'sale' : ($productoDemo['etiqueta'] === 'Popular' ? 'best' : 'new') ?>"><?= e($productoDemo['etiqueta']) ?></span>
@@ -364,7 +346,7 @@ $productosNuevosDemo = [
                     $urlNuevo = 'producto.php?' . http_build_query($paramsNuevo, '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-4 col-md-6">
-                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>" data-categoria="<?= e(strtolower($productoNuevo['categoria'])) ?>" data-precio="<?= (int)$productoNuevo['precio'] ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'])) ?>" data-busqueda="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'] . ' ' . $productoNuevo['descripcion'])) ?>" data-categoria="<?= e(strtolower($productoNuevo['categoria'])) ?>" data-precio="<?= (int)$productoNuevo['precio'] ?>">
                         <div class="product-image">
                             <span class="tag new">Recién publicado</span>
                             <img src="<?= e($productoNuevo['imagen']) ?>" alt="<?= e($productoNuevo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
@@ -467,7 +449,7 @@ $productosNuevosDemo = [
                     $urlDetalle = 'producto.php?' . http_build_query(['id_producto' => (int)$productoPublicado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlDetalle) ?>" aria-label="Ver <?= e($productoPublicado['nombre']) ?>" data-nombre="<?= e(strtolower($productoPublicado['nombre'] . ' ' . $productoPublicado['categoria'])) ?>" data-categoria="<?= e(strtolower($productoPublicado['categoria'])) ?>" data-precio="<?= (float)$productoPublicado['precio'] ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlDetalle) ?>" aria-label="Ver <?= e($productoPublicado['nombre']) ?>" data-nombre="<?= e(strtolower($productoPublicado['nombre'])) ?>" data-busqueda="<?= e(strtolower($productoPublicado['nombre'] . ' ' . $productoPublicado['categoria'] . ' ' . $productoPublicado['descripcion'] . ' ' . ($productoPublicado['nombre_tienda'] ?? ''))) ?>" data-categoria="<?= e(strtolower($productoPublicado['categoria'])) ?>" data-precio="<?= (float)$productoPublicado['precio'] ?>">
                         <div class="product-image">
                             <span class="tag new">Publicado</span>
                             <img src="<?= e($imagenPublicada) ?>" alt="<?= e($productoPublicado['nombre']) ?>" loading="lazy">
