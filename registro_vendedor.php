@@ -75,7 +75,7 @@ unset($_SESSION['flash_error']);
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="css/registro_vendedor.css">
 </head><body class="bg-light">
-<nav class="navbar bg-white shadow-sm"><div class="container"><a class="navbar-brand" href="index.php" aria-label="CompraVenta OMT - Inicio"><img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" style="width:245px;height:72px;object-fit:contain;"></a></div></nav>
+<nav class="navbar bg-white shadow-sm"><div class="container"><a class="navbar-brand" href="index.php" aria-label="CompraVenta OMT - Inicio"><img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" style="width:245px;height:72px;object-fit:contain;transform:scale(1.16);transform-origin:left center;"></a></div></nav>
 <main class="container py-5"><div class="row justify-content-center"><div class="col-lg-8"><div class="card shadow border-0 rounded-4"><div class="card-body p-5">
 <h2 class="text-center mb-4">Registro de vendedor</h2>
 <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
