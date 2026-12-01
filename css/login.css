@@ -185,8 +185,8 @@ body > header.navbar .logo {
 }
 body > header.navbar .logo img {
     display: block;
-    width: 210px !important;
-    height: 58px !important;
+    width: 240px !important;
+    height: 70px !important;
     object-fit: contain;
 }
 body > header.navbar nav a {
@@ -202,8 +202,8 @@ body > header.navbar nav a:focus-visible {
         padding: 0 16px;
     }
     body > header.navbar .logo img {
-        width: 155px !important;
-        height: 52px !important;
+        width: 180px !important;
+        height: 62px !important;
     }
     body > header.navbar nav {
         gap: 14px;
