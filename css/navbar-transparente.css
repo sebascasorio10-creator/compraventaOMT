@@ -1021,3 +1021,70 @@
         transition: none !important;
     }
 }
+
+
+/* Mejor contraste y espacio para las etiquetas del carrusel principal. */
+.hero-eyebrow {
+    position: relative;
+    z-index: 4;
+    padding: 11px 17px;
+    border: 1px solid rgba(255,193,7,.78);
+    background: rgba(8,8,8,.88);
+    color: #fff3c4;
+    font-size: .78rem;
+    letter-spacing: 1.15px;
+    line-height: 1.45;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+.hero-eyebrow i {
+    color: #ffc107;
+    flex: 0 0 auto;
+}
+.hero-showcase {
+    overflow: visible;
+    padding: 26px 18px;
+}
+.hero-feature-card {
+    z-index: 3;
+    background: linear-gradient(145deg, rgba(20,20,18,.97), rgba(7,7,7,.94));
+    border-color: rgba(255,193,7,.48);
+}
+.hero-floating-tag {
+    z-index: 5;
+    max-width: min(250px, 78%);
+    padding: 12px 15px;
+    color: #fff;
+    background: rgba(8,8,8,.96);
+    border: 1px solid rgba(255,193,7,.65);
+    font-size: .84rem;
+    line-height: 1.35;
+    white-space: normal;
+    text-wrap: pretty;
+    box-shadow: 0 12px 30px rgba(0,0,0,.42);
+}
+.hero-floating-tag i {
+    flex: 0 0 auto;
+    color: #ffd54f;
+}
+.hero-floating-tag.tag-top { top: 8px; right: 0; }
+.hero-floating-tag.tag-bottom { bottom: 8px; left: 0; }
+@media (max-width: 767.98px) {
+    .hero-eyebrow {
+        max-width: 100%;
+        font-size: .7rem;
+        letter-spacing: .8px;
+        padding: 9px 12px;
+    }
+    .hero-showcase {
+        padding: 24px 10px 34px;
+    }
+    .hero-floating-tag {
+        max-width: 72%;
+        font-size: .75rem;
+        padding: 10px 12px;
+    }
+    .hero-floating-tag.tag-top { top: 0; right: 0; }
+    .hero-floating-tag.tag-bottom { bottom: 0; left: 0; }
+}
