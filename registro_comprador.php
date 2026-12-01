@@ -54,6 +54,8 @@ unset($_SESSION['flash_error']);
 ?>
 <!DOCTYPE html>
 <html lang="es"><head>
+<link rel="icon" type="image/png" href="img/logo-profesor.png">
+
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro de comprador | CompraVenta</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
