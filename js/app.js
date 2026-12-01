@@ -155,32 +155,7 @@ if (buscador) {
   });
 }
 
-// ===============================
-// ANIMACIÓN SCROLL
-// ===============================
-
-const cards = document.querySelectorAll(".product-card");
-
-if (cards.length > 0) {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  cards.forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "all .6s ease";
-    observer.observe(card);
-  });
-}
+// Se elimina la animación de entrada que competía con el efecto hover de las tarjetas.
 
 // ===============================
 // AÑO AUTOMÁTICO FOOTER
