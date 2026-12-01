@@ -96,13 +96,13 @@ $productosNuevosDemo = [
                         <a class="nav-link active" href="index.php">Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#descuentos">Descuentos</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link" href="#productos">Productos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#novedades">Novedades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#descuentos">Descuentos</a>
                     </li>
                 </ul>
 
