@@ -108,6 +108,8 @@ $codigoPrueba = $_SESSION['verification_test_code'] ?? '';
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" type="image/png" href="img/logo-profesor.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verificar correo | CompraVenta</title>
