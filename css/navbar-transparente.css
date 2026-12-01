@@ -1113,3 +1113,15 @@
         max-width: min(100%, 470px);
     }
 }
+
+
+/* Separar el contenido del carrusel del navbar transparente para que no lo cubra. */
+.hero-section.hero-animated .hero-content {
+    transform: translateY(28px);
+}
+
+@media (max-width: 767.98px) {
+    .hero-section.hero-animated .hero-content {
+        transform: translateY(20px);
+    }
+}
