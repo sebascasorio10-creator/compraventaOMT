@@ -297,7 +297,7 @@ $productosNuevosDemo = [
                             <?php if ($productoDemo['etiqueta'] !== ''): ?>
                                 <span class="tag <?= $productoDemo['etiqueta'] === 'Oferta' ? 'sale' : ($productoDemo['etiqueta'] === 'Popular' ? 'best' : 'new') ?>"><?= e($productoDemo['etiqueta']) ?></span>
                             <?php endif; ?>
-                            <img src="<?= e($productoDemo['imagen']) ?>" alt="<?= e($productoDemo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo.png';">
+                            <img src="<?= e($productoDemo['imagen']) ?>" alt="<?= e($productoDemo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
                             <button class="favorite" type="button" aria-label="Guardar en favoritos"><i class="bi bi-heart"></i></button>
                         </div>
                         <div class="product-info">
@@ -348,7 +348,7 @@ $productosNuevosDemo = [
                     <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>">
                         <div class="product-image">
                             <span class="tag new">Recién publicado</span>
-                            <img src="<?= e($productoNuevo['imagen']) ?>" alt="<?= e($productoNuevo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo.png';">
+                            <img src="<?= e($productoNuevo['imagen']) ?>" alt="<?= e($productoNuevo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
                             <button class="favorite" type="button" aria-label="Guardar en favoritos"><i class="bi bi-heart"></i></button>
                         </div>
                         <div class="product-info">
@@ -402,7 +402,7 @@ $productosNuevosDemo = [
                     <article class="offer-card h-100">
                         <div class="offer-image">
                             <span class="tag sale">-<?= $porcentajeDescuento ?>%</span>
-                            <img src="<?= e($productoOferta['imagen']) ?>" alt="<?= e($productoOferta['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo.png';">
+                            <img src="<?= e($productoOferta['imagen']) ?>" alt="<?= e($productoOferta['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo-profesor.png';">
                         </div>
                         <div class="offer-info">
                             <span class="offer-kicker">Precio especial</span>
@@ -444,7 +444,7 @@ $productosNuevosDemo = [
             </div>
             <div class="row g-4">
                 <?php foreach ($productosPublicados as $productoPublicado):
-                    $imagenPublicada = $productoPublicado['imagen'] ?: 'img/logo.png';
+                    $imagenPublicada = $productoPublicado['imagen'] ?: 'img/logo-profesor.png';
                     $urlDetalle = 'producto.php?' . http_build_query(['id_producto' => (int)$productoPublicado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-3 col-md-6">
