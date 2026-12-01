@@ -272,6 +272,21 @@ $productosNuevosDemo = [
                 </button>
             </div>
 
+
+            <div class="omt-filters" aria-label="Filtros de búsqueda de productos">
+                <div class="omt-filters-heading">
+                    <div><span class="eyebrow">Encuentra lo que buscas</span><h3>Filtrar productos</h3></div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="limpiarFiltros"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar filtros</button>
+                </div>
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-4 col-md-6"><label for="filtroCategoria" class="form-label">Categoría</label><select id="filtroCategoria" class="form-select"><option value="">Todas las categorías</option><option>Tecnología</option><option>Electrónica</option><option>Accesorios</option><option>Computadores</option><option>Fotografía</option><option>Hogar y muebles</option><option>Moda</option><option>Otros</option></select></div>
+                    <div class="col-lg-2 col-md-3 col-6"><label for="precioMinimo" class="form-label">Precio mínimo</label><input id="precioMinimo" class="form-control" type="number" min="0" placeholder="$ 0"></div>
+                    <div class="col-lg-2 col-md-3 col-6"><label for="precioMaximo" class="form-label">Precio máximo</label><input id="precioMaximo" class="form-control" type="number" min="0" placeholder="Sin límite"></div>
+                    <div class="col-lg-4 col-md-6"><label for="ordenProductos" class="form-label">Ordenar por</label><select id="ordenProductos" class="form-select"><option value="relevancia">Orden original</option><option value="menor-precio">Menor precio</option><option value="mayor-precio">Mayor precio</option><option value="nombre">Nombre A-Z</option></select></div>
+                </div>
+                <p id="contadorFiltros" class="small text-muted mb-0 mt-3" aria-live="polite"></p>
+            </div>
+
             <!-- ALERTA SI NO HAY RESULTADOS DE BÚSQUEDA -->
             <div id="sinResultados" class="text-center my-4" style="display:none;">
                 <h4>No se encontraron productos</h4>
