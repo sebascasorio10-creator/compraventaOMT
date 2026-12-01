@@ -270,9 +270,10 @@ a {
 }
 
 .product-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255,193,7,.55);
-    box-shadow: 0 18px 38px rgba(33,28,15,.12);
+    /* No mover la tarjeta: evita que el puntero salga y entre repetidamente del área hover. */
+    transform: none !important;
+    border-color: rgba(255,193,7,.75);
+    box-shadow: 0 14px 30px rgba(33,28,15,.14);
 }
 
 .product-image {
@@ -751,4 +752,18 @@ body { color: #292720; background: #fff; }
 @media (max-width: 575px) {
     .logo-navbar { width: 150px; height: 60px; }
     .omt-toast-zone { top: 82px; right: 16px; }
+}
+
+
+/* Hover estable: las tarjetas no cambian de posición debajo del cursor. */
+.product-card,
+.product-card:hover,
+.product-card[role="link"]:hover {
+    transform: none !important;
+}
+.product-card {
+    transition: box-shadow .22s ease, border-color .22s ease;
+}
+.product-card:hover .product-image img {
+    transform: scale(1.025);
 }
