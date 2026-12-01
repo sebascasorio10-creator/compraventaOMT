@@ -767,3 +767,13 @@ body { color: #292720; background: #fff; }
 .product-card:hover .product-image img {
     transform: scale(1.025);
 }
+
+/* Correccion definitiva del parpadeo: no transformar la imagen al pasar el cursor. */
+.product-card:hover .product-image img,
+.product-card:focus .product-image img,
+.product-card:focus-within .product-image img {
+    transform: none !important;
+}
+.product-card .product-image img {
+    transition: none !important;
+}
