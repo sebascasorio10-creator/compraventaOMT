@@ -291,7 +291,7 @@ $productosNuevosDemo = [
                     $busqueda = $productoDemo['nombre'] . ' ' . $productoDemo['categoria'];
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card producto h-100" data-nombre="<?= e(strtolower($busqueda)) ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($enlaceDetalle) ?>" aria-label="Ver <?= e($productoDemo['nombre']) ?>" data-nombre="<?= e(strtolower($busqueda)) ?>">
                         <div class="product-image">
                             <?php if ($productoDemo['etiqueta'] !== ''): ?>
                                 <span class="tag <?= $productoDemo['etiqueta'] === 'Oferta' ? 'sale' : ($productoDemo['etiqueta'] === 'Popular' ? 'best' : 'new') ?>"><?= e($productoDemo['etiqueta']) ?></span>
@@ -303,7 +303,7 @@ $productosNuevosDemo = [
                             <h5><?= e($productoDemo['nombre']) ?></h5>
                             <p class="category"><?= e($productoDemo['categoria']) ?></p>
                             <div class="price">$<?= number_format((int)$productoDemo['precio'], 0, ',', '.') ?></div>
-                            <a href="<?= e($enlaceDetalle) ?>" class="btn btn-warning w-100 mb-2">Ver producto</a>
+                            
                             <button type="button" class="btn btn-outline-dark w-100 btn-add-producto"
                                 data-product-id=""
                                 data-product-name="<?= e($productoDemo['nombre']) ?>"
@@ -344,7 +344,7 @@ $productosNuevosDemo = [
                     $urlNuevo = 'producto.php?' . http_build_query($paramsNuevo, '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-4 col-md-6">
-                    <article class="product-card producto h-100" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>">
+                    <article class="product-card producto h-100" role="link" tabindex="0" data-product-url="<?= e($urlNuevo) ?>" aria-label="Ver <?= e($productoNuevo['nombre']) ?>" data-nombre="<?= e(strtolower($productoNuevo['nombre'] . ' ' . $productoNuevo['categoria'])) ?>">
                         <div class="product-image">
                             <span class="tag new">Recién publicado</span>
                             <img src="<?= e($productoNuevo['imagen']) ?>" alt="<?= e($productoNuevo['nombre']) ?>" loading="lazy" onerror="this.onerror=null;this.src='img/logo.png';">
@@ -354,7 +354,7 @@ $productosNuevosDemo = [
                             <h5><?= e($productoNuevo['nombre']) ?></h5>
                             <p class="category"><?= e($productoNuevo['categoria']) ?></p>
                             <div class="price">$<?= number_format((int)$productoNuevo['precio'], 0, ',', '.') ?></div>
-                            <a href="<?= e($urlNuevo) ?>" class="btn btn-warning w-100 mb-2">Ver producto</a>
+                            
                             <button type="button" class="btn btn-outline-dark w-100 btn-add-producto"
                                 data-product-id=""
                                 data-product-name="<?= e($productoNuevo['nombre']) ?>"
@@ -447,7 +447,7 @@ $productosNuevosDemo = [
                     $urlDetalle = 'producto.php?' . http_build_query(['id_producto' => (int)$productoPublicado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                 ?>
                 <div class="col-lg-3 col-md-6">
-                    <article class="product-card h-100">
+                    <article class="product-card h-100" role="link" tabindex="0" data-product-url="<?= e($urlDetalle) ?>" aria-label="Ver <?= e($productoPublicado['nombre']) ?>">
                         <div class="product-image">
                             <span class="tag new">Publicado</span>
                             <img src="<?= e($imagenPublicada) ?>" alt="<?= e($productoPublicado['nombre']) ?>" loading="lazy">
@@ -460,7 +460,7 @@ $productosNuevosDemo = [
                                 <?= e($productoPublicado['nombre_tienda'] ?: 'Vendedor') ?>
                                 · <?= (int)$productoPublicado['cantidad_disponible'] ?> disponibles
                             </small>
-                            <a href="<?= e($urlDetalle) ?>" class="btn btn-warning w-100 mb-2">Ver producto</a>
+                            
                             <button type="button" class="btn btn-outline-dark w-100 btn-add-producto"
                                 data-product-id="<?= (int)$productoPublicado['id_producto'] ?>"
                                 data-product-name="<?= e($productoPublicado['nombre']) ?>"
