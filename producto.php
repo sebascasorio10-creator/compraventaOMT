@@ -145,7 +145,7 @@ if (!$noEncontrado && $producto) {
 <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="index.php">
-            <img src="img/logo.png" alt="Logo original CompraVenta OMT" class="logo-navbar">
+            <img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" class="logo-navbar">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
