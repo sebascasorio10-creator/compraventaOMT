@@ -126,8 +126,7 @@ $codigoPrueba = $_SESSION['verification_test_code'] ?? '';
 <li class="nav-item"><a class="nav-link" href="index.php#descuentos">Descuentos</a></li>
 </ul>
 <div class="d-flex gap-2">
-<a href="login.php" class="btn omt-nav-auth-btn fw-semibold">Iniciar sesión</a>
-<a href="elegir_registro.php" class="btn omt-nav-auth-btn fw-semibold">Registrarse</a>
+<a href="index.php" class="btn omt-nav-auth-btn fw-semibold">Volver al inicio</a>
 </div>
 </div>
 </div>
