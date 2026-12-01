@@ -79,7 +79,7 @@ unset($_SESSION['flash_error']);
 </head><body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm omt-transparent-navbar">
 <div class="container">
-<a class="navbar-brand" href="index.php" aria-label="CompraVenta OMT - Inicio"><img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" class="logo-navbar"></a>
+<a class="navbar-brand d-flex align-items-center gap-2" href="index.php" aria-label="CompraVenta OMT - Inicio"><img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" class="logo-navbar"><span class="omt-brand-name">Compra<span>Venta</span> OMT</span></a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuVendedor" aria-controls="menuVendedor" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="menuVendedor">
 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 py-2">
@@ -88,6 +88,7 @@ unset($_SESSION['flash_error']);
 <li class="nav-item"><a class="nav-link" href="index.php#descuentos">Descuentos</a></li>
 </ul>
 <div class="d-flex gap-2">
+<a href="elegir_registro.php" class="btn omt-nav-auth-btn fw-semibold">Atrás</a>
 <a href="login.php" class="btn omt-nav-auth-btn fw-semibold">Ya tengo cuenta</a>
 </div>
 </div>
