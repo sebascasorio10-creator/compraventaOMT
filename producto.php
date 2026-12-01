@@ -37,7 +37,7 @@ if ($idProducto > 0) {
     $nombre = trim((string)($_GET['nombre'] ?? ''));
     $precio = trim((string)($_GET['precio'] ?? ''));
     $categoria = trim((string)($_GET['categoria'] ?? ''));
-    $imagen = trim((string)($_GET['img'] ?? 'img/logo.png'));
+    $imagen = trim((string)($_GET['img'] ?? 'img/logo-profesor.png'));
     $descripcion = trim((string)($_GET['desc'] ?? ''));
     if ($nombre !== '' && $precio !== '') {
         $producto = [
@@ -61,7 +61,7 @@ if ($idProducto > 0) {
 
 $usuarioSesion = $_SESSION['usuario'] ?? null;
 $nombreProducto = $producto['nombre'] ?? 'Producto no disponible';
-$imagenProducto = $producto['imagen'] ?: 'img/logo.png';
+$imagenProducto = $producto['imagen'] ?: 'img/logo-profesor.png';
 $precioProducto = (float)($producto['precio'] ?? 0);
 $stockProducto = (int)($producto['cantidad_disponible'] ?? 0);
 $resenas = [];
@@ -267,7 +267,7 @@ if (!$noEncontrado && $producto) {
                 </div>
                 <div class="row g-4">
                     <?php foreach ($recomendaciones as $recomendado):
-                        $imagenRecomendada = $recomendado['imagen'] ?: 'img/logo.png';
+                        $imagenRecomendada = $recomendado['imagen'] ?: 'img/logo-profesor.png';
                         $urlRecomendado = 'producto.php?' . http_build_query(['id_producto' => (int)$recomendado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                     ?>
                     <div class="col-lg-3 col-md-6">
