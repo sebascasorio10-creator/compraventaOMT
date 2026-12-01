@@ -69,7 +69,7 @@
 
 .navbar.omt-transparent-navbar .nav-link:hover,
 .navbar.omt-transparent-navbar .nav-link.active {
-    color: #f0c85a !important;
+    color: #ffc107 !important;
 }
 
 .navbar.omt-transparent-navbar .nav-link::after {
