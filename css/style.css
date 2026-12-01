@@ -777,3 +777,51 @@ body { color: #292720; background: #fff; }
 .product-card .product-image img {
     transition: none !important;
 }
+
+
+/* ===============================
+   FILTROS DE BÚSQUEDA DEL CATÁLOGO
+================================ */
+.omt-filters {
+    background: #fff;
+    border: 1px solid #eee7d6;
+    border-radius: 16px;
+    padding: 22px;
+    margin: -12px 0 30px;
+    box-shadow: 0 8px 24px rgba(33,28,15,.045);
+}
+.omt-filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.omt-filters-heading h3 {
+    margin: 4px 0 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #211e17;
+}
+.omt-filters .form-label {
+    color: #4b473d;
+    font-size: .86rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+.omt-filters .form-control,
+.omt-filters .form-select {
+    min-height: 44px;
+    border-color: #e7e1d3;
+    border-radius: 9px;
+}
+.omt-filters .form-control:focus,
+.omt-filters .form-select:focus {
+    border-color: #c49a36;
+    box-shadow: 0 0 0 .2rem rgba(196,154,54,.13);
+}
+.producto[hidden] { display: none !important; }
+@media (max-width: 575px) {
+    .omt-filters { padding: 17px; }
+    .omt-filters-heading { align-items: flex-start; }
+}
