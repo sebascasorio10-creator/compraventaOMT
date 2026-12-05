@@ -170,3 +170,63 @@ button:hover{
 .registro a:visited{
     color: #FFC107;
 }
+
+/* Barra superior de inicio de sesión: fondo oscuro para dar contraste al logo. */
+body > header.navbar {
+    background: #242424 !important;
+    border-bottom: 1px solid rgba(255,193,7,.35);
+    box-shadow: 0 4px 16px rgba(0,0,0,.22);
+    padding: 0 clamp(18px, 5vw, 80px);
+}
+body > header.navbar .logo {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+body > header.navbar .logo img {
+    display: block;
+    width: 240px !important;
+    height: 70px !important;
+    object-fit: contain;
+}
+body > header.navbar nav a {
+    color: #f5f5f5;
+    font-weight: 600;
+}
+body > header.navbar nav a:hover,
+body > header.navbar nav a:focus-visible {
+    color: #ffc107;
+}
+@media (max-width: 600px) {
+    body > header.navbar {
+        padding: 0 16px;
+    }
+    body > header.navbar .logo img {
+        width: 180px !important;
+        height: 62px !important;
+    }
+    body > header.navbar nav {
+        gap: 14px;
+    }
+    body > header.navbar nav a {
+        font-size: 14px;
+    }
+}
+
+
+/* Nombre de marca junto al logo: mismo tratamiento que el navbar principal. */
+body > header.navbar .omt-brand-name {
+    color: #fff;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+}
+body > header.navbar .omt-brand-name span {
+    color: #ffc107;
+}
+@media (max-width: 600px) {
+    body > header.navbar .omt-brand-name {
+        font-size: .9rem;
+    }
+}

@@ -121,66 +121,43 @@ favorites.forEach(button => {
 });
 
 // ===============================
-// BUSCADOR EN TIEMPO REAL
-// ===============================
-
+/* BUSCADOR DE PRODUCTOS */
 const buscador = document.getElementById("buscador");
-const productos = document.querySelectorAll(".producto");
+const tarjetasProducto = Array.from(document.querySelectorAll(".producto"));
 const sinResultados = document.getElementById("sinResultados");
 
-if (buscador) {
-  buscador.addEventListener("input", function () {
-    const texto = this.value.toLowerCase().trim();
-    let encontrados = 0;
-
-    productos.forEach(producto => {
-      const nombre = producto.dataset.nombre ? producto.dataset.nombre.toLowerCase() : "";
-      const contenedorPadre = producto.parentElement;
-
-      if (nombre.includes(texto)) {
-        if (contenedorPadre) contenedorPadre.style.display = "";
-        encontrados++;
-      } else {
-        if (contenedorPadre) contenedorPadre.style.display = "none";
-      }
-    });
-
-    if (sinResultados) {
-      if (encontrados === 0 && texto !== "") {
-        sinResultados.style.display = "block";
-      } else {
-        sinResultados.style.display = "none";
-      }
-    }
-  });
+function normalizarTexto(valor) {
+  return String(valor || "")
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .trim();
 }
 
-// ===============================
-// ANIMACIÓN SCROLL
-// ===============================
+function aplicarBusquedaProductos() {
+  const consulta = normalizarTexto(buscador?.value);
+  const terminos = consulta.split(/\\s+/).filter(Boolean);
+  let visibles = 0;
 
-const cards = document.querySelectorAll(".product-card");
-
-if (cards.length > 0) {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  cards.forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "all .6s ease";
-    observer.observe(card);
+  tarjetasProducto.forEach(tarjeta => {
+    const contenido = normalizarTexto(
+      tarjeta.dataset.busqueda ||
+      [tarjeta.dataset.nombre, tarjeta.dataset.categoria, tarjeta.textContent].join(" ")
+    );
+    const coincide = terminos.every(termino => contenido.includes(termino));
+    if (tarjeta.parentElement) tarjeta.parentElement.hidden = !coincide;
+    if (coincide) visibles++;
   });
+
+  if (sinResultados) {
+    sinResultados.style.display = consulta && visibles === 0 ? "block" : "none";
+  }
 }
+
+buscador?.addEventListener("input", aplicarBusquedaProductos);
+if (tarjetasProducto.length) aplicarBusquedaProductos();
+
+// Se elimina la animación de entrada que competía con el efecto hover de las tarjetas.
 
 // ===============================
 // AÑO AUTOMÁTICO FOOTER
@@ -209,3 +186,19 @@ function actualizarContadorIndex() {
 
 // Ejecutar al cargar la página
 document.addEventListener('DOMContentLoaded', actualizarContadorIndex);
+
+// ===============================
+// NAVEGACIÓN DIRECTA DESDE TARJETAS DE PRODUCTO
+// ===============================
+document.querySelectorAll(".product-card[data-product-url]").forEach(card => {
+  card.addEventListener("click", event => {
+    if (event.target.closest("a, button, input, select, textarea, label")) return;
+    window.location.href = card.dataset.productUrl;
+  });
+
+  card.addEventListener("keydown", event => {
+    if (event.target !== card || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    window.location.href = card.dataset.productUrl;
+  });
+});

@@ -37,7 +37,7 @@ if ($idProducto > 0) {
     $nombre = trim((string)($_GET['nombre'] ?? ''));
     $precio = trim((string)($_GET['precio'] ?? ''));
     $categoria = trim((string)($_GET['categoria'] ?? ''));
-    $imagen = trim((string)($_GET['img'] ?? 'img/logo.png'));
+    $imagen = trim((string)($_GET['img'] ?? 'img/logo-profesor.png'));
     $descripcion = trim((string)($_GET['desc'] ?? ''));
     if ($nombre !== '' && $precio !== '') {
         $producto = [
@@ -61,7 +61,7 @@ if ($idProducto > 0) {
 
 $usuarioSesion = $_SESSION['usuario'] ?? null;
 $nombreProducto = $producto['nombre'] ?? 'Producto no disponible';
-$imagenProducto = $producto['imagen'] ?: 'img/logo.png';
+$imagenProducto = $producto['imagen'] ?: 'img/logo-profesor.png';
 $precioProducto = (float)($producto['precio'] ?? 0);
 $stockProducto = (int)($producto['cantidad_disponible'] ?? 0);
 $resenas = [];
@@ -137,15 +137,17 @@ if (!$noEncontrado && $producto) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($nombreProducto) ?> | CompraVenta OMT</title>
+    <link rel="icon" type="image/png" href="img/logo-profesor.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar-transparente.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm omt-transparent-navbar">
     <div class="container">
         <a class="navbar-brand" href="index.php">
-            <img src="img/logo.png" alt="Logo original CompraVenta OMT" class="logo-navbar">
+            <img src="img/logo-profesor.png" alt="Logo CompraVenta OMT" class="logo-navbar">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
@@ -166,11 +168,11 @@ if (!$noEncontrado && $producto) {
             </a>
             <?php if ($usuarioSesion): ?>
                 <div class="d-flex align-items-center flex-wrap gap-2">
-                    <span class="fw-semibold text-dark">¡Bienvenido, <?= e(explode(' ', trim($usuarioSesion['nombre']))[0]) ?>!</span>
+                    <span class="fw-semibold text-white">¡Bienvenido, <?= e(explode(' ', trim($usuarioSesion['nombre']))[0]) ?>!</span>
                     <?php if (strtolower(trim((string)($usuarioSesion['rol'] ?? ''))) === 'vendedor'): ?>
-                        <a href="vendedor/index.php" class="btn btn-outline-dark fw-semibold">Panel vendedor</a>
+                        <a href="vendedor/index.php" class="btn fw-semibold">Panel vendedor</a>
                     <?php elseif (strtolower(trim((string)($usuarioSesion['rol'] ?? ''))) === 'administrador'): ?>
-                        <a href="admin/usuarios.php" class="btn btn-outline-dark fw-semibold">Panel administrador</a>
+                        <a href="admin/usuarios.php" class="btn fw-semibold">Panel administrador</a>
                     <?php endif; ?>
                     <a href="auth/logout.php" class="btn btn-warning fw-semibold">Cerrar sesión</a>
                 </div>
@@ -265,7 +267,7 @@ if (!$noEncontrado && $producto) {
                 </div>
                 <div class="row g-4">
                     <?php foreach ($recomendaciones as $recomendado):
-                        $imagenRecomendada = $recomendado['imagen'] ?: 'img/logo.png';
+                        $imagenRecomendada = $recomendado['imagen'] ?: 'img/logo-profesor.png';
                         $urlRecomendado = 'producto.php?' . http_build_query(['id_producto' => (int)$recomendado['id_producto']], '', '&', PHP_QUERY_RFC3986);
                     ?>
                     <div class="col-lg-3 col-md-6">

@@ -69,7 +69,7 @@
 
 .navbar.omt-transparent-navbar .nav-link:hover,
 .navbar.omt-transparent-navbar .nav-link.active {
-    color: #f0c85a !important;
+    color: #ffc107 !important;
 }
 
 .navbar.omt-transparent-navbar .nav-link::after {
@@ -79,7 +79,7 @@
     right: 10px;
     bottom: 3px;
     height: 2px;
-    background: #f0c85a;
+    background: #ffc107;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform .2s ease;
@@ -112,7 +112,7 @@
 
 .navbar.omt-transparent-navbar .search-box input:focus {
     background: rgba(255, 255, 255, .2);
-    border-color: #f0c85a;
+    border-color: #ffc107;
     box-shadow: 0 0 0 .16rem rgba(240, 200, 90, .18);
 }
 
@@ -166,8 +166,8 @@
 .navbar.omt-transparent-navbar .omt-nav-auth-btn:hover,
 .navbar.omt-transparent-navbar .navbar-collapse > .d-flex .btn:hover {
     color: #17130a !important;
-    background: #f0c85a !important;
-    border-color: #f0c85a !important;
+    background: #ffc107 !important;
+    border-color: #ffc107 !important;
 }
 
 .navbar.omt-transparent-navbar .navbar-toggler {
@@ -209,7 +209,7 @@
     }
 
     .navbar.omt-transparent-navbar .logo-navbar {
-        width: 112px;
+        width: 145px;
     }
 
     .navbar.omt-transparent-navbar .navbar-collapse {
@@ -247,8 +247,8 @@
     }
 
     .navbar.omt-transparent-navbar .logo-navbar {
-        width: 125px;
-        height: 54px;
+        width: 165px;
+        height: 64px;
     }
 
     .navbar.omt-transparent-navbar .navbar-collapse {
@@ -320,8 +320,18 @@
 
 /* Logo: símbolo sin recuadro y nombre de la empresa al lado. */
 .navbar.omt-transparent-navbar .logo-navbar {
-    width: 48px;
-    height: 48px;
+    width: 250px;
+    height: 86px;
+    transform: scale(1.18);
+    transform-origin: left center;
+}
+
+@media (max-width: 575.98px) {
+    .navbar.omt-transparent-navbar .logo-navbar {
+        width: 190px;
+        height: 72px;
+        transform: scale(1.12);
+    }
 }
 
 .navbar.omt-transparent-navbar .omt-brand-name {
@@ -333,7 +343,7 @@
 }
 
 .navbar.omt-transparent-navbar .omt-brand-name span {
-    color: #f0c85a;
+    color: #ffc107;
 }
 
 
@@ -384,7 +394,7 @@
     color: #fff;
     background: linear-gradient(135deg, rgba(18,18,16,.82), rgba(18,18,16,.56));
     border: 1px solid rgba(232,197,105,.30);
-    border-left: 4px solid #d6a928;
+    border-left: 4px solid #ffc107;
     border-radius: 4px 18px 18px 4px;
     box-shadow: 0 22px 65px rgba(0,0,0,.30);
     backdrop-filter: blur(9px);
@@ -671,7 +681,7 @@
 .hero-section.hero-animated .hero-title span {
     display: inline-block;
     margin-top: 9px;
-    color: #f0c85a;
+    color: #ffc107;
     text-shadow: 0 8px 35px rgba(240,200,90,.14);
 }
 
@@ -699,7 +709,7 @@
     border: 0;
     border-radius: 9px;
     color: #17130a;
-    background: linear-gradient(135deg, #f7d778, #d6a928);
+    background: linear-gradient(135deg, #ffe082, #ffc107);
     box-shadow: 0 12px 32px rgba(214,169,40,.25);
     transition: transform .25s ease, box-shadow .25s ease;
 }
@@ -716,7 +726,7 @@
     transition: color .2s ease;
 }
 
-.hero-secondary-link:hover { color: #f0c85a; }
+.hero-secondary-link:hover { color: #ffc107; }
 .hero-secondary-link i { margin-left: 5px; }
 
 .hero-trust-row {
@@ -728,7 +738,7 @@
     font-size: .83rem;
 }
 
-.hero-trust-row i { margin-right: 7px; color: #f0c85a; }
+.hero-trust-row i { margin-right: 7px; color: #ffc107; }
 
 .hero-showcase {
     position: relative;
@@ -754,8 +764,8 @@
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: #f0c85a;
-    box-shadow: 0 0 22px #f0c85a;
+    background: #ffc107;
+    box-shadow: 0 0 22px #ffc107;
 }
 .hero-orbit.orbit-two {
     width: 255px;
@@ -810,7 +820,7 @@
     margin-bottom: 26px;
     border-radius: 18px;
     color: #19150a;
-    background: linear-gradient(135deg, #f8dc8c, #d6a928);
+    background: linear-gradient(135deg, #ffe082, #ffc107);
     font-size: 1.8rem;
     box-shadow: 0 10px 30px rgba(214,169,40,.2);
 }
@@ -861,7 +871,7 @@
     backdrop-filter: blur(10px);
     animation: heroTagFloat 4s ease-in-out infinite;
 }
-.hero-floating-tag i { color: #f0c85a; font-size: 1rem; }
+.hero-floating-tag i { color: #ffc107; font-size: 1rem; }
 .hero-floating-tag.tag-top { top: 35px; right: -5px; }
 .hero-floating-tag.tag-bottom { bottom: 28px; left: -12px; animation-delay: -2s; }
 
@@ -884,7 +894,7 @@
     font-weight: 700;
     letter-spacing: 2px;
 }
-.hero-slide-count span { color: #f0c85a; font-size: 1.05rem; }
+.hero-slide-count span { color: #ffc107; font-size: 1.05rem; }
 .hero-slide-count i { width: 32px; height: 1px; background: rgba(255,255,255,.4); }
 .hero-section.hero-animated .slider-dots {
     position: static;
@@ -905,7 +915,7 @@
 }
 .hero-section.hero-animated .slider-dots .dot.active {
     width: 31px;
-    background: #f0c85a;
+    background: #ffc107;
 }
 .hero-controls { display: flex; gap: 9px; }
 .hero-section.hero-animated .hero-control {
@@ -923,8 +933,8 @@
 }
 .hero-section.hero-animated .hero-control:hover {
     color: #17130a;
-    border-color: #f0c85a;
-    background: #f0c85a;
+    border-color: #ffc107;
+    background: #ffc107;
     transform: translateY(-2px);
 }
 .hero-section.hero-animated.is-changing .hero-copy {
@@ -1019,5 +1029,109 @@
     .hero-section.hero-animated::after {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+
+/* Mejor contraste y espacio para las etiquetas del carrusel principal. */
+.hero-eyebrow {
+    position: relative;
+    z-index: 4;
+    padding: 11px 17px;
+    border: 1px solid rgba(255,193,7,.78);
+    background: rgba(8,8,8,.88);
+    color: #fff3c4;
+    font-size: .78rem;
+    letter-spacing: 1.15px;
+    line-height: 1.45;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+.hero-eyebrow i {
+    color: #ffc107;
+    flex: 0 0 auto;
+}
+.hero-showcase {
+    overflow: visible;
+    padding: 26px 18px;
+}
+.hero-feature-card {
+    z-index: 3;
+    background: linear-gradient(145deg, rgba(20,20,18,.97), rgba(7,7,7,.94));
+    border-color: rgba(255,193,7,.48);
+}
+.hero-floating-tag {
+    z-index: 5;
+    max-width: min(250px, 78%);
+    padding: 12px 15px;
+    color: #fff;
+    background: rgba(8,8,8,.96);
+    border: 1px solid rgba(255,193,7,.65);
+    font-size: .84rem;
+    line-height: 1.35;
+    white-space: normal;
+    text-wrap: pretty;
+    box-shadow: 0 12px 30px rgba(0,0,0,.42);
+}
+.hero-floating-tag i {
+    flex: 0 0 auto;
+    color: #ffd54f;
+}
+.hero-floating-tag.tag-top { top: 8px; right: 0; }
+.hero-floating-tag.tag-bottom { bottom: 8px; left: 0; }
+@media (max-width: 767.98px) {
+    .hero-eyebrow {
+        max-width: 100%;
+        font-size: .7rem;
+        letter-spacing: .8px;
+        padding: 9px 12px;
+    }
+    .hero-showcase {
+        padding: 24px 10px 34px;
+    }
+    .hero-floating-tag {
+        max-width: 72%;
+        font-size: .75rem;
+        padding: 10px 12px;
+    }
+    .hero-floating-tag.tag-top { top: 0; right: 0; }
+    .hero-floating-tag.tag-bottom { bottom: 0; left: 0; }
+}
+
+/* Las frases del indicador superior cambian de longitud entre diapositivas.
+   Permitir que se ajusten en varias líneas sin desbordar ni perder legibilidad. */
+.hero-section .hero-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+.hero-section .hero-eyebrow > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+    .hero-section .hero-eyebrow {
+        max-width: min(100%, 470px);
+    }
+}
+
+
+/* Separar el contenido del carrusel del navbar transparente para que no lo cubra. */
+.hero-section.hero-animated .hero-content {
+    transform: translateY(28px);
+}
+
+@media (max-width: 767.98px) {
+    .hero-section.hero-animated .hero-content {
+        transform: translateY(20px);
     }
 }
